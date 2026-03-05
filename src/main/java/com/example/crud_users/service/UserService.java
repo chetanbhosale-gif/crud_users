@@ -1,5 +1,7 @@
 package com.example.crud_users.service;
 
+import com.example.crud_users.dto.UserRequestDTO;
+import com.example.crud_users.dto.UserResponseDTO;
 import com.example.crud_users.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -15,11 +17,22 @@ public class UserService {
     @Autowired
     private  UserRepository userRepository;
 
-    public User createUser(User user) {
-        if(userRepository.existsByEmail(user.getEmail())){
+    public UserResponseDTO createUser(UserRequestDTO request) {
+        if(userRepository.existsByEmail(request.getEmail())){
             throw new IllegalArgumentException("Email already exists");
         }
-        return userRepository.save(user);
+
+        User user = new User();
+        user.setEmail(request.getEmail());
+        user.setName(request.getName());
+
+        User savedUser = userRepository.save(user);
+
+        return new UserResponseDTO(
+                savedUser.getId(),
+                savedUser.getName(),
+                savedUser.getEmail()
+        );
     }
 
     public List<User> getAllUsers() {
