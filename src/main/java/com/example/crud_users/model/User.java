@@ -1,5 +1,6 @@
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+package com.example.crud_users.model;
+
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,4 +21,5 @@ public class User {
 
     @Column(unique = true, nullable = false)
     private String email;
+
 }
